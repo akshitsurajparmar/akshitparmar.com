@@ -35,7 +35,7 @@
   ]
 }
 </script>
-<style>#calc .tile .v{font-size:clamp(1.5rem,2.6vw,2.2rem);overflow-wrap:anywhere}#calc .tile .v small{display:block;margin:.5em 0 0}#calc .tile h3{font-size:1.05rem}</style>
+<style>.qs{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}.qs legend{font-family:var(--f-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--dim);margin-bottom:10px;padding:0}.ch{position:relative;flex:1 1 150px;cursor:pointer}.ch input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}.ch span{display:block;padding:14px 16px;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--line);background:var(--ground);font:600 1rem/1.25 var(--f-sans);color:var(--ink);transition:box-shadow .15s,background .15s}.ch small{display:block;margin-top:4px;font:400 .78rem/1.3 var(--f-sans);color:var(--dim)}.ch input:checked+span{box-shadow:inset 0 0 0 2px var(--green);background:var(--green-soft)}.ch input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}#calc .tile .v{font-size:clamp(1.5rem,2.6vw,2.2rem);overflow-wrap:anywhere}#calc .tile .v small{display:block;margin:.5em 0 0}#calc .tile h3{font-size:1.05rem}</style>
 </head>
 <body>
 
@@ -60,38 +60,39 @@
   <div class="wrap">
     <p class="crumb"><a href="../">Home</a><span>/</span><span>Research</span></p>
     <h1 id="h1">How much water can your building remember?</h1>
-    <p class="sub">Most of the water a flat uses leaves as grey water, from the shower, the basin and the washing machine. Enter the number of residents and see what a building with an on-site treatment plant could send back to its toilets, gardens and floors. The same maths sits behind <a href="../pilots/trividh/">Trividh</a>.</p>
+    <p class="sub">Most of the water a flat uses leaves as grey water, from the shower, the basin and the washing machine. Tap three answers, with no typing and no numbers, and get one snapshot of what a building with an on-site treatment plant could send back to its toilets, gardens and floors. Save it as an image and share it with your society. The same maths sits behind <a href="../pilots/trividh/">Trividh</a>.</p>
   </div>
 </section>
 
 <section class="s" id="calc" aria-labelledby="h-calc">
   <div class="wrap split">
     <form class="paper" id="gw" onsubmit="return false">
-      <h2 id="h-calc" style="font-size:1.6rem">Your building</h2>
-      <label for="res">Residents</label>
-      <input id="res" type="number" inputmode="numeric" min="1" max="20000" step="1" value="400">
-      <label for="lpcd">Water used per person per day (litres)</label>
-      <input id="lpcd" type="number" inputmode="decimal" min="40" max="400" step="1" value="157">
-      <label for="grey">Share that leaves as grey water</label>
-      <input id="grey" type="number" inputmode="decimal" min="0" max="100" step="1" value="55">
-      <label for="eff">Share of grey water the plant recovers</label>
-      <input id="eff" type="number" inputmode="decimal" min="0" max="100" step="1" value="75">
-      <label for="tank">Tanker size (litres)</label>
-      <input id="tank" type="number" inputmode="numeric" min="1000" max="30000" step="500" value="10000">
-      <label for="price">Price per tanker (Rs)</label>
-      <input id="price" type="number" inputmode="numeric" min="0" max="5000" step="50" value="850">
-      <p class="fine">Grey water share: 87 of 157 litres, from my grey water calculator, rounded to 55%. Recovery: 75% efficiency, the same assumption as the live meter on the <a href="../pilots/trividh/">Trividh page</a>. Tanker price: Rs 700 for a private tanker, Rs 1,000 for a municipal one, as reported by <a href="https://www.freepressjournal.in/mumbai/thanes-40-mld-water-deficit-highlights-distribution-divide-as-residents-rely-on-tanker-supply">Free Press Journal on 23 June 2026</a>; the midpoint is pre-filled. Tanker size is my assumption, so change it to match your society.</p>
+      <h2 id="h-calc" style="font-size:1.6rem">Tap your answers</h2>
+      <fieldset class="qs"><legend>1. How big is your building?</legend>
+        <label class="ch"><input type="radio" name="size" value="160" data-t="About 40 flats"><span>A small block<small>About 40 flats</small></span></label>
+        <label class="ch"><input type="radio" name="size" value="400" data-t="About 100 flats"><span>A society<small>About 100 flats</small></span></label>
+        <label class="ch"><input type="radio" name="size" value="1000" data-t="About 250 flats"><span>A large society<small>About 250 flats</small></span></label>
+        <label class="ch"><input type="radio" name="size" value="2400" data-t="About 600 flats"><span>A township<small>About 600 flats</small></span></label>
+      </fieldset>
+      <fieldset class="qs"><legend>2. How do your residents use water?</legend>
+        <label class="ch"><input type="radio" name="use" value="135" data-t="Careful use"><span>Careful<small>Short showers, buckets</small></span></label>
+        <label class="ch"><input type="radio" name="use" value="157" data-t="Typical use"><span>Typical<small>An ordinary Thane flat</small></span></label>
+        <label class="ch"><input type="radio" name="use" value="200" data-t="Generous use"><span>Generous<small>Tubs, daily car wash</small></span></label>
+      </fieldset>
+      <fieldset class="qs"><legend>3. Where does the extra water come from when the tap runs dry?</legend>
+        <label class="ch"><input type="radio" name="src" value="700" data-t="Private tankers"><span>Private tankers<small>Around Rs 700 a trip</small></span></label>
+        <label class="ch"><input type="radio" name="src" value="1000" data-t="Municipal tankers"><span>Municipal tankers<small>Around Rs 1,000 a trip</small></span></label>
+        <label class="ch"><input type="radio" name="src" value="850" data-t="A mix of both"><span>A bit of both<small>Around Rs 850 a trip</small></span></label>
+      </fieldset>
+      <p class="fine" id="hint" aria-live="polite">Answer all three and your snapshot appears.</p>
+      <p class="fine">Assumptions behind every result: 4 residents a flat. 55% of the water leaves as grey water (87 of 157 litres, from my grey water calculator, rounded). The treatment plant recovers 75%, the same assumption as the live meter on the <a href="../pilots/trividh/">Trividh page</a>. Tanker prices are Rs 700 private and Rs 1,000 municipal, as reported by <a href="https://www.freepressjournal.in/mumbai/thanes-40-mld-water-deficit-highlights-distribution-divide-as-residents-rely-on-tanker-supply">Free Press Journal on 23 June 2026</a>. A tanker holds 10,000 litres, which is my assumption.</p>
     </form>
-    <div>
-      <div class="tiles" style="margin-top:0" aria-live="polite">
-        <div class="tile"><h3>Grey water a day</h3><p class="v" id="o-grey">0<small>litres</small></p><p>What residents send down the drain.</p></div>
-        <div class="tile"><h3>Reused a day</h3><p class="v" id="o-reuse">0<small>litres</small></p><p>Back to flushing, gardens and washing.</p></div>
-        <div class="tile"><h3>Reused a year</h3><p class="v" id="o-year">0<small>kilolitres</small></p><p>365 days of the above.</p></div>
-        <div class="tile"><h3>Tankers avoided a year</h3><p class="v" id="o-tank">0</p><p id="o-cost">About Rs 0 a year.</p></div>
-      </div>
-      <p class="fine" id="o-share" style="margin-top:18px"></p>
-      <p style="margin-top:18px"><button class="pill ghost" type="button" id="copyLink">Copy a link to this result</button> <span class="fine" id="copyMsg" aria-live="polite"></span></p>
+    <div id="result" hidden>
+      <canvas id="snap" width="1080" height="1350" style="width:100%;height:auto;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line)" role="img" aria-label="Your grey water snapshot"></canvas>
+      <p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="pill" type="button" id="shareImg">Share this image</button> <button class="pill ghost" type="button" id="saveImg">Save as image</button> <button class="pill ghost" type="button" id="redo">Start again</button></p>
+      <p class="fine" id="shareMsg" aria-live="polite"></p>
     </div>
+    <div id="empty" class="copy"><p class="fine">Your snapshot will appear here. It is a single image, so you can share it as it is. It carries your answers, the result and the plan to follow before anyone starts building.</p></div>
   </div>
 </section>
 
@@ -154,30 +155,76 @@
 <script src="../site.js"></script>
 <script>
 (function(){
-  var ids=['res','lpcd','grey','eff','tank','price'],el={};
-  ids.forEach(function(i){el[i]=document.getElementById(i)});
-  var qs=new URLSearchParams(location.search);
-  ids.forEach(function(i){if(qs.has(i)&&!isNaN(+qs.get(i)))el[i].value=qs.get(i)});
-  function n(i){var v=parseFloat(el[i].value);return isFinite(v)&&v>=0?v:0}
+  var FLAT=4,LPCD_GREY=.55,EFF=.75,TANK=10000;
+  var form=document.getElementById('gw'),res=document.getElementById('result'),empty=document.getElementById('empty'),
+      hint=document.getElementById('hint'),cv=document.getElementById('snap'),msg=document.getElementById('shareMsg');
+  function pick(n){var r=form.querySelector('input[name='+n+']:checked');return r?{v:+r.value,t:r.getAttribute('data-t')}:null}
   function fmt(x){return Math.round(x).toLocaleString('en-IN')}
-  function set(id,v,u){document.getElementById(id).innerHTML=v+(u?'<small>'+u+'</small>':'')}
-  function run(){
-    var total=n('res')*n('lpcd'), grey=total*n('grey')/100, reuse=grey*n('eff')/100, year=reuse*365;
-    var tankers=n('tank')>0?year/n('tank'):0, cost=tankers*n('price');
-    set('o-grey',fmt(grey),'litres'); set('o-reuse',fmt(reuse),'litres'); set('o-year',fmt(year/1000),'kilolitres'); set('o-tank',fmt(tankers));
-    document.getElementById('o-cost').textContent='About Rs '+fmt(cost)+' a year at the price you entered.';
-    document.getElementById('o-share').textContent=total>0?'That is '+Math.round(reuse/total*100)+'% of the building\'s total daily water use, drawn from its own plant instead of the city line or a tanker.':'';
+  function calc(){
+    var a=pick('size'),b=pick('use'),c=pick('src');
+    if(!a||!b||!c)return null;
+    var total=a.v*b.v,grey=total*LPCD_GREY,reuse=grey*EFF,year=reuse*365,tankers=year/TANK;
+    return {a:a,b:b,c:c,total:total,grey:grey,reuse:reuse,year:year,tankers:tankers,cost:tankers*c.v,share:reuse/total*100};
   }
-  ids.forEach(function(i){el[i].addEventListener('input',run)});
-  document.getElementById('copyLink').addEventListener('click',function(){
-    var p=new URLSearchParams();ids.forEach(function(i){p.set(i,el[i].value)});
-    var u=location.origin+location.pathname+'?'+p.toString(), m=document.getElementById('copyMsg');
-    (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){m.textContent='Link copied.'},function(){m.textContent=u});
+  function wrap(ctx,text,x,y,w,lh){
+    var words=text.split(' '),line='';
+    words.forEach(function(wd){var t=line?line+' '+wd:wd;if(ctx.measureText(t).width>w&&line){ctx.fillText(line,x,y);y+=lh;line=wd}else line=t});
+    ctx.fillText(line,x,y);return y+lh;
+  }
+  function draw(r){
+    var ctx=cv.getContext('2d'),W=1080,H=1350,P=72,sans='"Bricolage Grotesque","Avenir Next",Arial,sans-serif',mono='"Martian Mono",ui-monospace,Menlo,monospace';
+    ctx.fillStyle='#E8E9E4';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#111311';ctx.textBaseline='alphabetic';
+    ctx.font='500 22px '+mono;ctx.fillText('GREY WATER SNAPSHOT',P,92);
+    ctx.fillStyle='#676C65';ctx.textAlign='right';ctx.fillText('AKSHITPARMAR.COM',W-P,92);ctx.textAlign='left';
+    // headline
+    ctx.fillStyle='#111311';ctx.font='700 40px '+sans;
+    var y=wrap(ctx,'A building like yours throws away water it could reuse.',P,170,W-2*P,50);
+    ctx.fillStyle='#1F6650';ctx.font='800 150px '+sans;ctx.fillText(fmt(r.reuse),P,y+120);
+    ctx.fillStyle='#111311';ctx.font='500 34px '+sans;ctx.fillText('litres a day, reused instead of drained',P,y+175);
+    // tiles
+    var ty=y+225,tw=(W-2*P-40)/3,th=190,tiles=[[fmt(r.year/1000),'kilolitres reused a year'],[fmt(r.tankers),'tankers avoided a year'],['Rs '+fmt(r.cost),'saved on tankers a year']];
+    tiles.forEach(function(t,i){var x=P+i*(tw+20);ctx.fillStyle='#F4F4F0';ctx.beginPath();ctx.roundRect(x,ty,tw,th,18);ctx.fill();
+      ctx.fillStyle='#111311';ctx.font='800 '+(t[0].length>7?40:52)+'px '+sans;ctx.fillText(t[0],x+24,ty+88);
+      ctx.fillStyle='#676C65';ctx.font='400 24px '+sans;wrap(ctx,t[1],x+24,ty+130,tw-40,30)});
+    // your answers
+    var ay=ty+th+62;ctx.fillStyle='#676C65';ctx.font='500 20px '+mono;ctx.fillText('YOUR ANSWERS',P,ay);
+    ctx.fillStyle='#111311';ctx.font='500 30px '+sans;
+    ctx.fillText(r.a.t+'  ·  '+r.b.t+'  ·  '+r.c.t,P,ay+46);
+    ctx.fillStyle='#676C65';ctx.font='400 26px '+sans;
+    wrap(ctx,'That is '+Math.round(r.share)+'% of the building\'s daily water, '+fmt(r.total)+' litres, coming from its own plant instead of the city line or a tanker.',P,ay+90,W-2*P,36);
+    // plan
+    var py=ay+185;ctx.fillStyle='#201F1E';ctx.beginPath();ctx.roundRect(P-24,py-40,W-2*P+48,H-py-95,22);ctx.fill();
+    ctx.fillStyle='#EDEBE6';ctx.font='500 20px '+mono;ctx.fillText('THE PLAN, BEFORE ANYONE BUILDS',P,py);
+    var steps=['Draw two sets of pipes. Showers, basins and washing machines go to one line. Toilets go to another.','Put a treatment plant and a storage tank in the drawings now. Adding them later costs far more.','Send the treated water to flushing, gardens and floors. Keep drinking water on the city line.'];
+    ctx.font="500 26px "+sans;var sy=py+50;
+    steps.forEach(function(t,i){ctx.fillStyle='#E2432A';ctx.font='700 28px '+mono;ctx.fillText(String(i+1),P,sy);ctx.fillStyle='#EDEBE6';ctx.font="500 26px "+sans;sy=wrap(ctx,t,P+44,sy,W-2*P-44,34)+10});
+    // footer
+    ctx.fillStyle='#676C65';ctx.font='400 19px '+sans;
+    wrap(ctx,'Estimate. Assumes 4 residents a flat, 55% of water leaving as grey water, 75% recovery, a 10,000 litre tanker and tanker prices of Rs 700 to 1,000 (Free Press Journal, 23 June 2026). Try it yourself: akshitparmar.com/grey-water-calculator',P,H-72,W-2*P,26);
+  }
+  function update(){
+    var r=calc();
+    if(!r){res.hidden=true;empty.hidden=false;var n=['size','use','src'].filter(function(k){return pick(k)}).length;hint.textContent=n?(3-n)+' more to go.':'Answer all three and your snapshot appears.';return}
+    hint.textContent='Your snapshot is ready. Change any answer to update it.';
+    var go=function(){draw(r);empty.hidden=true;res.hidden=false};
+    go(); if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('800 40px "Bricolage Grotesque"'),document.fonts.load('500 20px "Martian Mono"')]).then(function(){if(calc())draw(calc())})}
+  }
+  form.addEventListener('change',update);
+  function blob(cb){cv.toBlob(cb,'image/png')}
+  function save(){blob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='grey-water-snapshot.png';document.body.appendChild(a);a.click();a.remove()})}
+  document.getElementById('saveImg').addEventListener('click',save);
+  document.getElementById('shareImg').addEventListener('click',function(){
+    blob(function(b){
+      var f=new File([b],'grey-water-snapshot.png',{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[f]})){
+        navigator.share({files:[f],title:'Grey water snapshot',text:'What our building could reuse each day. Try it: https://akshitparmar.com/grey-water-calculator/'}).catch(function(){});
+      }else{save();msg.textContent='Sharing is not available here, so the image was saved. Attach it to your message.'}
+    });
   });
-  run();
+  document.getElementById('redo').addEventListener('click',function(){form.reset();update();form.scrollIntoView({behavior:'smooth'})});
 })();
 </script>
-
 
 </body>
 </html>
